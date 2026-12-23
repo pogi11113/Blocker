@@ -1,9 +1,0 @@
-plugins { id 'com.android.application' }
-android {
-    namespace 'com.blocker'
-    compileSdk 34
-    defaultConfig { applicationId 'com.blocker'; minSdk 30; targetSdk 34; versionCode 1; versionName '1.0' }
-    androidResources { noCompress 'tflite' }
-    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
-}
-dependencies { implementation 'org.tensorflow:tensorflow-lite:2.14.0' }
