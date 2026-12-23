@@ -86,7 +86,14 @@ public class BlockerService extends AccessibilityService {
                 Bitmap shot = hw.copy(Bitmap.Config.ARGB_8888, false);
                 r.getHardwareBuffer().close();
                 worker.execute(() -> {
-                    boolean bad = isExplicit(shot);
+                    boolean found = false;
+                    try {
+                        found = isExplicit(shot);
+                    } catch (RuntimeException | OutOfMemoryError e) {
+                        android.util.Log.e("SafeBrowse", "Check failed", e);
+                    }
+                    shot.recycle();
+                    boolean bad = found;
                     main.post(() -> {
                         busy = false;
                         if (bad && remaining() <= 0) block();

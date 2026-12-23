@@ -37,6 +37,14 @@ public class MainActivity extends Activity {
             Toast.makeText(this, "Copied. Find Private DNS and paste it.", Toast.LENGTH_LONG).show();
             startActivity(new Intent(Settings.ACTION_WIRELESS_SETTINGS));
         });
+        button("3. Keep running in background", Color.rgb(180, 140, 255), () -> {
+            if (getSystemService(android.os.PowerManager.class).isIgnoringBatteryOptimizations(getPackageName())) {
+                Toast.makeText(this, "Already allowed", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            startActivity(new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+                    android.net.Uri.parse("package:" + getPackageName())));
+        });
         mode = button("", Color.rgb(79, 168, 255), () -> {
             prefs.edit().putInt("mode", (prefs.getInt("mode", 1) + 1) % 3).apply();
             refresh();
